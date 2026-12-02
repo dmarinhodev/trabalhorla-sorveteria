@@ -1021,6 +1021,246 @@ while (juiz) {
 
     case 3: {
 
+      console.log(
+        "============= REPOSIÇÃO ============="
+      );
+
+      let juizdoestoque = true;
+
+
+      // Mostra todos os sabores disponíveis.
+
+      for (let i = 0; i < sabores.length; i++) {
+
+        console.log(
+          `${i + 1} - ${sabores[i]} (${categorias[i]}) - Estoque: ${estoqueGramas[i]}g`
+        );
+
+      }
+
+
+      let reporsabores;
+
+
+      // Pergunta quantos sabores serão repostos.
+
+      while (juizdoestoque) {
+
+        reporsabores = converterEntradaNumerica(
+          prompt("Quantidade de sabores que deseja repor:")
+        );
+
+        console.log(" ");
+
+        if (
+          !numeroInteiroNoIntervalo(
+            reporsabores,
+            1,
+            sabores.length
+          )
+        ) {
+
+          console.log(
+            `Escreva um número inteiro válido (1 a ${sabores.length}).`
+          );
+
+        } else if (
+          numeroInteiroNoIntervalo(
+            reporsabores,
+            1,
+            sabores.length
+          )
+        ) {
+
+          juizdoestoque = false;
+
+        } else {
+
+          console.log(
+            `Apenas números inteiros são aceitos.\nDigite um número de 1 a ${sabores.length}.`
+          );
+
+        }
+
+      }
+
+
+      // Marca os sabores que já foram escolhidos nesta reposição.
+
+      let saborJaEscolhido = criarVetorBooleano(sabores.length);
+
+
+      for (let j = 0; j < reporsabores; j++) {
+
+        let posicao = obterOrdinal(j, reporsabores);
+
+        let juizdosabor = true;
+
+        let saborescolhidoRepor;
+
+
+        // ESCOLHA DO SABOR.
+
+        while (juizdosabor) {
+
+          saborescolhidoRepor = converterEntradaNumerica(
+            prompt(
+              `Selecione o número do ${posicao} sabor que deve ser depositado:`
+            )
+          );
+
+
+          if (
+            saborescolhidoRepor > sabores.length ||
+            saborescolhidoRepor < 1 ||
+            saborescolhidoRepor % 1 != 0
+          ) {
+
+            console.log(
+              `Escreva um número inteiro válido (1 a ${sabores.length}).`
+            );
+
+            console.log(" ");
+
+          } else if (
+            saborescolhidoRepor >= 1 &&
+            saborescolhidoRepor <= sabores.length &&
+            saborescolhidoRepor % 1 == 0
+          ) {
+
+            if (
+              saborJaEscolhido[saborescolhidoRepor - 1] == false
+            ) {
+
+              saborJaEscolhido[saborescolhidoRepor - 1] = true;
+
+              juizdosabor = false;
+
+            } else {
+
+              // Se o mesmo sabor for escolhido novamente,
+              // o sistema pede confirmação.
+
+              let juizconfirmar = true;
+
+              let confirmar;
+
+              while (juizconfirmar) {
+
+                confirmar = converterEntradaNumerica(
+                  prompt(
+                    `Você já adicionou o sabor ${sabores[saborescolhidoRepor - 1]}.\n1 - Sim\n0 - Não\nDeseja adicionar novamente?`
+                  )
+                );
+
+                if (
+                  confirmar == 1 ||
+                  confirmar == 0
+                ) {
+
+                  juizconfirmar = false;
+
+                } else if (
+                  confirmar > 1 ||
+                  confirmar < 0
+                ) {
+
+                  console.log(
+                    "Digite 1 para Sim ou 0 para Não."
+                  );
+
+                  console.log(" ");
+
+                } else {
+
+                  console.log(
+                    "Apenas números são aceitos.\nDigite 1 para Sim ou 0 para Não."
+                  );
+
+                  console.log(" ");
+
+                }
+
+              }
+
+              if (confirmar == 1) {
+
+                juizdosabor = false;
+
+              }
+
+            }
+
+          } else {
+
+            console.log(
+              `Apenas números inteiros são aceitos.\nDigite um número de 1 a ${sabores.length}.`
+            );
+
+            console.log(" ");
+
+          }
+
+        }
+
+
+        let indice = saborescolhidoRepor - 1;
+
+
+        // QUANTIDADE A SER ADICIONADA.
+
+        let juizdaquantidade = true;
+
+        let quantidadeRepositada;
+
+        while (juizdaquantidade) {
+
+          quantidadeRepositada = converterEntradaNumerica(
+            prompt(
+              `Selecione a quantidade repositada ao sabor ${sabores[indice]}(gramas):`
+            )
+          );
+
+          if (!numeroPositivo(quantidadeRepositada)) {
+
+            console.log(
+              `Valor inválido!\nO número deve ser maior do que 0.`
+            );
+
+            console.log(" ");
+
+          } else if (
+            numeroPositivo(quantidadeRepositada)
+          ) {
+
+            juizdaquantidade = false;
+
+          } else {
+
+            console.log(
+              "Apenas números são aceitos na reposição do estoque."
+            );
+
+            console.log(" ");
+
+          }
+
+        }
+
+
+        // Soma a quantidade ao estoque que já existia.
+
+        estoqueGramas[indice] += quantidadeRepositada;
+
+        console.log(
+          `A quantidade de ${quantidadeRepositada} gramas foi depositada ao sorvete ${sabores[indice]}.\nEstoque Atualizado!\nEstoque total de ${sabores[indice]}: ${estoqueGramas[indice] / 1000}Kg (${estoqueGramas[indice]} gramas)`
+        );
+
+        console.log(" ");
+
+      }
+
+      console.log(" ");
       
 
       break;
@@ -1034,6 +1274,218 @@ while (juiz) {
 
     case 4: {
 
+      console.log(
+        "============= HISTÓRICO ============="
+      );
+
+      if (diaAtual == 0) {
+
+        console.log(
+          "Nenhum dia registrado ainda.\nInicie as vendas pela opção 1."
+        );
+
+        console.log(" ");
+
+      } else {
+
+        let vendasTemporarias = [];
+
+        let faturamentosTemporarios = [];
+
+        let volumesTemporarios = [];
+
+        let melhorDia = 0;
+
+
+        // Mostra os resultados de cada dia e guarda os valores
+        // para fazer as somas gerais.
+
+        for (let d = 0; d < diaAtual; d++) {
+
+          console.log(`DIA ${d + 1}`);
+
+          console.log(
+            `Vendas: ${historicoVendas[d]}`
+          );
+
+          console.log(
+            `Faturamento: R$ ${historicoFaturamento[d]}`
+          );
+
+          console.log(
+            `Volume vendido: ${historicoVolume[d]}g`
+          );
+
+          console.log(" ");
+
+
+          vendasTemporarias[vendasTemporarias.length] =
+            historicoVendas[d];
+
+          faturamentosTemporarios[faturamentosTemporarios.length] =
+            historicoFaturamento[d];
+
+          volumesTemporarios[volumesTemporarios.length] =
+            historicoVolume[d];
+
+
+          // Guarda o dia com maior faturamento.
+
+          if (
+            historicoFaturamento[d] >
+            historicoFaturamento[melhorDia]
+          ) {
+
+            melhorDia = d;
+
+          }
+
+        }
+
+
+        let totalVendas = somarValores(vendasTemporarias);
+
+        let totalFaturamento = somarValores(
+          faturamentosTemporarios
+        );
+
+        let totalVolume = somarValores(
+          volumesTemporarios
+        );
+
+        let mediaPorDia = calcularMedia(
+          totalFaturamento,
+          diaAtual
+        );
+
+        let ticketMedio = calcularMedia(
+          totalFaturamento,
+          totalVendas
+        );
+
+
+        console.log(
+          "============= TOTAL GERAL ============="
+        );
+
+        console.log(
+          `Dias registrados: ${diaAtual}`
+        );
+
+        console.log(
+          `Vendas realizadas: ${totalVendas}`
+        );
+
+        console.log(
+          `Faturamento: R$ ${totalFaturamento}`
+        );
+
+        console.log(
+          `Volume total vendido: ${totalVolume}g (${totalVolume / 1000} Kg)`
+        );
+
+        console.log(
+          `Média de faturamento por dia: R$ ${mediaPorDia}`
+        );
+
+        console.log(
+          `Ticket médio (por venda): R$ ${ticketMedio}`
+        );
+
+        console.log(
+          `Melhor dia: DIA ${melhorDia + 1} (R$ ${historicoFaturamento[melhorDia]})`
+        );
+
+
+        // ACUMULADO POR CATEGORIA.
+
+        console.log(
+          "============= ACUMULADO POR CATEGORIA ============="
+        );
+
+        let nomesCategoriasHistorico = [
+          "Padrão",
+          "Premium"
+        ];
+
+        for (
+          let c = 0;
+          c < nomesCategoriasHistorico.length;
+          c++
+        ) {
+
+          let mediaCategoriaGeral = calcularMedia(
+            totalFaturamentoCategoria[c],
+            totalItensCategoria[c]
+          );
+
+          console.log(
+            `${nomesCategoriasHistorico[c]}: ${totalItensCategoria[c]} item(ns) | ${totalGramasCategoria[c]}g | R$ ${totalFaturamentoCategoria[c]} | Média: R$ ${mediaCategoriaGeral}`
+          );
+
+        }
+
+
+        // VENDAS POR SABOR.
+
+        console.log(
+          "============= VENDAS POR SABOR (GERAL) ============="
+        );
+
+        let indiceMaisVendidoGeral = 0;
+
+        for (let i = 0; i < sabores.length; i++) {
+
+          console.log(
+            `${sabores[i]}: ${totalGramasSabor[i]}g - R$ ${totalFaturamentoSabor[i]}`
+          );
+
+          if (
+            totalGramasSabor[i] >
+            totalGramasSabor[indiceMaisVendidoGeral]
+          ) {
+
+            indiceMaisVendidoGeral = i;
+
+          }
+
+        }
+
+
+        if (totalVolume > 0) {
+
+          console.log(
+            `Sabor mais vendido no geral: ${sabores[indiceMaisVendidoGeral]} (${totalGramasSabor[indiceMaisVendidoGeral]}g)`
+          );
+
+        }
+
+
+        // MESES FECHADOS.
+
+        if (faturamentoMensal.length > 0) {
+
+          console.log(
+            "============= MESES FECHADOS ============="
+          );
+
+          for (
+            let m = 0;
+            m < faturamentoMensal.length;
+            m++
+          ) {
+
+            console.log(
+              `Mês ${m + 1}: R$ ${faturamentoMensal[m]}`
+            );
+
+          }
+
+        }
+
+        console.log(" ");
+
+      }
       
 
       break;
@@ -1073,6 +1525,546 @@ while (juiz) {
 
     case 7: {
 
+      let juizCardapio = true;
+
+      while (juizCardapio) {
+
+        console.log(
+          `============= GERENCIAR CARDÁPIO =============
+1 - Cadastrar novo sabor
+2 - Consultar sabores
+3 - Alterar sabor
+4 - Remover sabor
+0 - Voltar ao menu principal`
+        );
+
+        let opcaoCardapio = converterEntradaNumerica(
+          prompt("Escolha uma opção do cardápio:")
+        );
+
+
+        // Este segundo switch controla as opções do gerenciamento do cardápio.
+
+        switch (opcaoCardapio) {
+
+
+          // CADASTRAR UM NOVO SABOR.
+
+          case 1: {
+
+            let nomeNovo = prompt("Nome do novo sabor:");
+
+            if (
+              nomeNovo === null ||
+              nomeNovo === ""
+            ) {
+
+              console.log(
+                "Nome inválido. Cadastro cancelado."
+              );
+
+              break;
+
+            }
+
+
+            // Verifica se o sabor já existe.
+
+            let existe = false;
+
+            for (let i = 0; i < sabores.length; i++) {
+
+              if (sabores[i] === nomeNovo) {
+
+                existe = true;
+
+              }
+
+            }
+
+
+            if (existe) {
+
+              console.log(
+                "Já existe um sabor com esse nome."
+              );
+
+              break;
+
+            }
+
+
+            // Escolhe a categoria do novo sabor.
+
+            let categoriaNova;
+
+            let categoriaValida = false;
+
+            while (!categoriaValida) {
+
+              let escolhaCategoria = converterEntradaNumerica(
+                prompt(
+                  "Categoria do sabor:\n1 - Padrão\n2 - Premium"
+                )
+              );
+
+              switch (escolhaCategoria) {
+
+                case 1:
+
+                  categoriaNova = "Padrão";
+
+                  categoriaValida = true;
+
+                  break;
+
+                case 2:
+
+                  categoriaNova = "Premium";
+
+                  categoriaValida = true;
+
+                  break;
+
+                default:
+
+                  console.log("Escolha 1 ou 2.");
+
+              }
+
+            }
+
+
+            // Pergunta o preço do novo sabor.
+
+            let precoNovo = NaN;
+
+            while (!numeroPositivo(precoNovo)) {
+
+              precoNovo = converterEntradaNumerica(
+                prompt("Preço por kg (R$):")
+              );
+
+              if (!numeroPositivo(precoNovo)) {
+
+                console.log(
+                  "Informe um preço numérico maior que zero."
+                );
+
+              }
+
+            }
+
+
+            // Atualiza todos os arrays relacionados.
+            // Assim, cada informação continua na posição certa.
+
+            sabores[sabores.length] = nomeNovo;
+
+            categorias[categorias.length] = categoriaNova;
+
+            valordoKg[valordoKg.length] = precoNovo;
+
+            estoqueGramas[estoqueGramas.length] = 0;
+
+            totalGramasSabor[totalGramasSabor.length] = 0;
+
+            totalFaturamentoSabor[
+              totalFaturamentoSabor.length
+            ] = 0;
+
+            gramasDiaSabor[gramasDiaSabor.length] = 0;
+
+            faturamentoDiaSabor[
+              faturamentoDiaSabor.length
+            ] = 0;
+
+
+            console.log(
+              `Sabor ${nomeNovo} cadastrado. Estoque inicial: 0g. Use a opção 3 do menu principal para repor.`
+            );
+
+            break;
+
+          }
+
+
+          // CONSULTAR OS SABORES CADASTRADOS.
+
+          case 2: {
+
+            console.log(
+              "============= SABORES CADASTRADOS ============="
+            );
+
+            if (sabores.length === 0) {
+
+              console.log(
+                "Nenhum sabor cadastrado."
+              );
+
+            }
+
+
+            for (let i = 0; i < sabores.length; i++) {
+
+              console.log(
+                `${i + 1} - ${sabores[i]} | ${categorias[i]} | R$ ${valordoKg[i]}/kg | Estoque: ${estoqueGramas[i]}g`
+              );
+
+            }
+
+            break;
+
+          }
+
+
+          // ALTERAR O NOME, O PREÇO OU A CATEGORIA.
+
+          case 3: {
+
+            if (sabores.length === 0) {
+
+              console.log(
+                "Não há sabores para alterar."
+              );
+
+              break;
+
+            }
+
+
+            // Mostra os sabores para o usuário escolher.
+
+            for (let i = 0; i < sabores.length; i++) {
+
+              console.log(
+                `${i + 1} - ${sabores[i]}`
+              );
+
+            }
+
+
+            let indiceAlterar = converterEntradaNumerica(
+              prompt(
+                `Número do sabor que deseja alterar (1 a ${sabores.length}):`
+              )
+            ) - 1;
+
+
+            if (
+              !numeroInteiroNoIntervalo(
+                indiceAlterar + 1,
+                1,
+                sabores.length
+              )
+            ) {
+
+              console.log("Sabor inválido.");
+
+              break;
+
+            }
+
+
+            // Se o sabor já teve venda, mantenho o nome
+            // para não confundir o histórico.
+
+            let novoNomeAlteracao = prompt(
+              `Novo nome para ${sabores[indiceAlterar]} (deixe vazio para manter):`
+            );
+
+
+            if (
+              novoNomeAlteracao !== null &&
+              novoNomeAlteracao !== ""
+            ) {
+
+              if (totalGramasSabor[indiceAlterar] > 0) {
+
+                console.log(
+                  "O nome não pode ser alterado depois que o sabor já teve vendas."
+                );
+
+              } else {
+
+                let nomeDuplicado = false;
+
+                for (let i = 0; i < sabores.length; i++) {
+
+                  if (
+                    i !== indiceAlterar &&
+                    sabores[i] === novoNomeAlteracao
+                  ) {
+
+                    nomeDuplicado = true;
+
+                  }
+
+                }
+
+
+                if (nomeDuplicado) {
+
+                  console.log(
+                    "Nome já utilizado; o nome anterior foi mantido."
+                  );
+
+                } else {
+
+                  sabores[indiceAlterar] = novoNomeAlteracao;
+
+                }
+
+              }
+
+            }
+
+
+            // Digitar 0 mantém o preço que já estava cadastrado.
+
+            let novoPreco = converterEntradaNumerica(
+              prompt("Novo preço por kg (0 para manter):")
+            );
+
+
+            if (novoPreco === 0) {
+
+              console.log("Preço mantido.");
+
+            } else if (numeroPositivo(novoPreco)) {
+
+              valordoKg[indiceAlterar] = novoPreco;
+
+            } else {
+
+              console.log(
+                "Preço inválido; valor anterior mantido."
+              );
+
+            }
+
+
+            // Só permito alterar a categoria se ainda não houve venda.
+
+            if (totalGramasSabor[indiceAlterar] === 0) {
+
+              let alterarCategoria = converterEntradaNumerica(
+                prompt(
+                  "Alterar categoria?\n1 - Padrão\n2 - Premium\n0 - Manter"
+                )
+              );
+
+              switch (alterarCategoria) {
+
+                case 1:
+
+                  categorias[indiceAlterar] = "Padrão";
+
+                  break;
+
+                case 2:
+
+                  categorias[indiceAlterar] = "Premium";
+
+                  break;
+
+                case 0:
+
+                  break;
+
+                default:
+
+                  console.log(
+                    "Categoria inválida; categoria anterior mantida."
+                  );
+
+              }
+
+            } else {
+
+              console.log(
+                "A categoria não pode ser alterada após vendas, para preservar os relatórios históricos."
+              );
+
+            }
+
+
+            console.log("Cadastro atualizado.");
+
+            break;
+
+          }
+
+
+          // REMOVER UM SABOR QUE NÃO TENHA ESTOQUE NEM VENDAS.
+
+          case 4: {
+
+            if (sabores.length === 0) {
+
+              console.log(
+                "Não há sabores para remover."
+              );
+
+              break;
+
+            }
+
+
+            for (let i = 0; i < sabores.length; i++) {
+
+              console.log(
+                `${i + 1} - ${sabores[i]} | Estoque: ${estoqueGramas[i]}g | Vendido: ${totalGramasSabor[i]}g`
+              );
+
+            }
+
+
+            let numeroRemover = converterEntradaNumerica(
+              prompt(
+                `Número do sabor que deseja remover (1 a ${sabores.length}):`
+              )
+            );
+
+
+            if (
+              !numeroInteiroNoIntervalo(
+                numeroRemover,
+                1,
+                sabores.length
+              )
+            ) {
+
+              console.log("Sabor inválido.");
+
+              break;
+
+            }
+
+
+            let indiceRemover = numeroRemover - 1;
+
+
+            if (sabores.length <= 1) {
+
+              console.log(
+                "O sistema precisa manter pelo menos um sabor cadastrado."
+              );
+
+              break;
+
+            }
+
+
+            // Não removo sabores com estoque ou que já tiveram vendas,
+            // porque isso poderia prejudicar o histórico.
+
+            if (
+              estoqueGramas[indiceRemover] !== 0 ||
+              totalGramasSabor[indiceRemover] !== 0
+            ) {
+
+              console.log(
+                "Remoção bloqueada: o sabor precisa estar sem estoque e nunca ter sido vendido."
+              );
+
+              break;
+
+            }
+
+
+            // A remoção só acontece depois da confirmação.
+
+            let confirmarRemocao = prompt(
+              `Confirma remover ${sabores[indiceRemover]}? Digite SIM para confirmar.`
+            );
+
+
+            if (
+              confirmarRemocao === "SIM" ||
+              confirmarRemocao === "Sim" ||
+              confirmarRemocao === "sim"
+            ) {
+
+              // Remove a mesma posição de todos os arrays relacionados.
+
+              sabores = removerPosicao(
+                sabores,
+                indiceRemover
+              );
+
+              categorias = removerPosicao(
+                categorias,
+                indiceRemover
+              );
+
+              valordoKg = removerPosicao(
+                valordoKg,
+                indiceRemover
+              );
+
+              estoqueGramas = removerPosicao(
+                estoqueGramas,
+                indiceRemover
+              );
+
+              totalGramasSabor = removerPosicao(
+                totalGramasSabor,
+                indiceRemover
+              );
+
+              totalFaturamentoSabor = removerPosicao(
+                totalFaturamentoSabor,
+                indiceRemover
+              );
+
+              gramasDiaSabor = removerPosicao(
+                gramasDiaSabor,
+                indiceRemover
+              );
+
+              faturamentoDiaSabor = removerPosicao(
+                faturamentoDiaSabor,
+                indiceRemover
+              );
+
+
+              console.log(
+                "Sabor removido do cadastro. Todos os arrays relacionados foram atualizados."
+              );
+
+            } else {
+
+              console.log("Remoção cancelada.");
+
+            }
+
+            break;
+
+          }
+
+
+          // VOLTAR AO MENU PRINCIPAL.
+
+          case 0:
+
+            juizCardapio = false;
+
+            break;
+
+
+          default:
+
+            console.log(
+              "Opção inválida. Escolha de 0 a 4."
+            );
+
+        }
+
+        console.log(" ");
+
+      }
 
       break;
 
